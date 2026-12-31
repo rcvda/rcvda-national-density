@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA National VCFSE Density
  * Description:       National VCFSE density dashboard — active based-in registered VCFSE organisations per 10,000 people for every English local authority, as a GSS-keyed LAD choropleth and a sortable league table with Tees Valley located against the national picture, via the [rcvda_national_density] shortcode. Read live from the public open-data repo over jsDelivr, with automatic fallback to a bundled copy. Data lives in rcvda/england-vcse-density.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:            RCVDA
  * License:           MIT
  * Text Domain:       rcvda-national-density
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_NATIONAL_DENSITY_VER', '0.1.0' );
+define( 'RCVDA_NATIONAL_DENSITY_VER', '0.2.0' );
 define( 'RCVDA_NATIONAL_DENSITY_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_NATIONAL_DENSITY_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -70,14 +70,17 @@ function rcvda_national_density_shortcode( $atts ) {
 	$source = ( 'bundled' === strtolower( $atts['source'] ) ) ? 'bundled' : 'live';
 
 	$bundled_data = RCVDA_NATIONAL_DENSITY_URL . 'assets/data/national-vcse-density.json';
+	$bundled_series = RCVDA_NATIONAL_DENSITY_URL . 'assets/data/national-vcse-density-series.json';
 	$bundled_geo  = RCVDA_NATIONAL_DENSITY_URL . 'assets/data/geo/england-lad-2026-buc.geojson';
 
 	if ( 'live' === $source ) {
 		$dsrc = rcvda_national_density_cdn_url( $repo, 'data/national-vcse-density.json', $atts['ref'] );
 		$gsrc = rcvda_national_density_cdn_url( $repo, 'data/geo/england-lad-2026-buc.geojson', $atts['ref'] );
+		$ssrc = rcvda_national_density_cdn_url( $repo, 'data/national-vcse-density-series.json', $atts['ref'] );
 	} else {
 		$dsrc = $bundled_data;
 		$gsrc = $bundled_geo;
+		$ssrc = $bundled_series;
 	}
 
 	$title = $atts['title'];
@@ -92,10 +95,12 @@ function rcvda_national_density_shortcode( $atts ) {
 	$id = 'rcvda-national-density-' . $n;
 
 	return sprintf(
-		'<div class="rcvda-national-density" id="%s" data-src="%s" data-fallback="%s" data-geo="%s" data-geo-fallback="%s" data-title="%s" data-area="%s"></div>',
+		'<div class="rcvda-national-density" id="%s" data-src="%s" data-fallback="%s" data-series="%s" data-series-fallback="%s" data-geo="%s" data-geo-fallback="%s" data-title="%s" data-area="%s"></div>',
 		esc_attr( $id ),
 		esc_url( $dsrc ),
 		esc_url( $bundled_data ),
+		esc_url( $ssrc ),
+		esc_url( $bundled_series ),
 		esc_url( $gsrc ),
 		esc_url( $bundled_geo ),
 		esc_attr( $title ),
