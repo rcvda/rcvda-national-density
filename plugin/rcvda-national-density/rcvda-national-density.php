@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA National VCFSE Density
  * Description:       National VCFSE density dashboard — active based-in registered VCFSE organisations per 10,000 people for every English local authority, as a GSS-keyed LAD choropleth and a sortable league table with Tees Valley located against the national picture, via the [rcvda_national_density] shortcode. Read live from the public open-data repo over jsDelivr, with automatic fallback to a bundled copy. Data lives in rcvda/england-vcse-density.
- * Version:           0.2.0
+ * Version:           0.2.1
  * Author:            RCVDA
  * License:           MIT
  * Text Domain:       rcvda-national-density
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_NATIONAL_DENSITY_VER', '0.2.0' );
+define( 'RCVDA_NATIONAL_DENSITY_VER', '0.2.1' );
 define( 'RCVDA_NATIONAL_DENSITY_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_NATIONAL_DENSITY_DIR', plugin_dir_path( __FILE__ ) );
 

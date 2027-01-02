@@ -1,5 +1,9 @@
 # Changelog — rcvda-national-density
 
+## 2027-01-02 — v0.2.1 — Page no longer slides sideways on phones
+
+- The map and league table panels now fit the screen on phones. The league table scrolls inside its own panel.
+
 ## 2026-12-31 — v0.2.0 — Timed series
 - Year control across the State of the Sector anchor dates (2019 → current); the choropleth, league table, KPI tiles and bid sentences all update to the selected year.
 - Colour bands held fixed to the current year so colour change over time reads as real change.

@@ -52,3 +52,4 @@
 .rcvda-national-density .ybtn{font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--n-line);background:transparent;color:var(--n-ink);cursor:pointer}
 .rcvda-national-density .ybtn:hover{border-color:var(--n-muted)}
 .rcvda-national-density .ybtn.is-active{background:var(--n-ink);color:var(--n-panel);border-color:var(--n-ink)}
+.rcvda-national-density .grid>.panel{min-width:0}
